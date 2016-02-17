@@ -22,6 +22,6 @@ The metadata record is composed of a list fields, were each field has the attrib
 * MetaData<T>
 	Returns a constant reference to a record construct for structure of type T.  It is assume that there exists a function makeRecord that take as arguments a refrence to T and a recerence to a record.  MetaData<T>.record(std:string name)  calls makeRecord and stores the record a local static variable so that on subsequent calls it does not need to can function again but just returns a reference to the local variable.
 
-Results
+**Results**
 We have decoupled the SerDe library from data structures that is working on via the use of meta records.
 
