@@ -1,10 +1,10 @@
-**Overview**
+# Overview
 The C programming language is lacking the reflective capabilities of languages like java which complicates the building of a serialization library.  Although C lacks reflective capabilities it does have pointers which can provide an effective way to map a memory address to a descriptive name.  C++ adds to the language the capability to have polymorphic class, functional overrides and templates.  These capabilities of the language can help get around the lack of reflection.
-**Goal**
+# Goal
 The goal is to create a C++ SerDe library that can perform loading and unloading of data structures without knowing the actual structure itself.  The library can be built independent of how it is going be used and injected into executable without requiring any compile time information from the program.   The program should be able to define the structures without the need to include any additional information about how the structure serialized.  These two requirements are two sides of the same problem and can be solved by constructing metadata records at compile time to represent the structures at run time.  
 The metadata record is composed of a list fields, were each field has the attributes of:  a byte offset, a data type, and text name.   Once this metadata record is constructed it can be passed into the SerDe library along with a pointer to the structure and the data can be processed into/out the structures.
 
-**Classes Definitions*** 
+# Classes Definitions 
 * IType
 	Interface class for type definitions.
 * Type<T>
@@ -20,8 +20,8 @@ The metadata record is composed of a list fields, were each field has the attrib
 	The constructor takes an ostream references to be used as the output stream.  Implementation of set functions. The open member function is used to define the meta record to use for serialization.  The member function set(void *) calls the records set function thus writing all fields in the meta record into a CSV stream.
 * IDeSerializer & CsvDeSerializer are the reverse of the ISerializer &CsvSerializer claseses
 * MetaData<T>
-	Returns a constant reference to a record construct for structure of type T.  It is assume that there exists a function makeRecord that take as arguments a refrence to T and a recerence to a record.  MetaData<T>.record(std:string name)  calls makeRecord and stores the record a local static variable so that on subsequent calls it does not need to can function again but just returns a reference to the local variable.
+	Returns a constant reference to a record construct for structure of type T.  It is assume that there exists a function makeRecord that take as arguments a reference to T and a reverence to a record.  MetaData<T>.record(std:string name)  calls makeRecord and stores the record a local static variable so that on subsequent calls it does not need to can function again but just returns a reference to the local variable.
 
-**Results**
-We have decoupled the SerDe library from data structures that is working on via the use of meta records.
+# Results
+We have decoupled the SerDe library from data structures that it is working on via the use of meta records.
 
